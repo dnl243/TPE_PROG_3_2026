@@ -1,4 +1,4 @@
-package tpe.src.model;
+package TPE_PROG_3_2026.src.model;
 
 public class Camion {
   private int id;
@@ -27,6 +27,12 @@ public class Camion {
 
   public double getCapacidadMaxima() {
     return capacidadMaxima;
+  }
+
+  @Override
+  public String toString() {
+    return "Camion [id=" + id + ", patente=" + patente + ", refrigerado=" + refrigerado + ", capacidadMaxima="
+        + capacidadMaxima + "]";
   }
 
 }

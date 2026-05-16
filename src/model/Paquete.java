@@ -1,4 +1,4 @@
-package tpe.src.model;
+package TPE_PROG_3_2026.src.model;
 
 public class Paquete {
   private int id;
@@ -33,6 +33,12 @@ public class Paquete {
 
   public int getNivelUrgencia() {
     return nivelUrgencia;
+  }
+
+  @Override
+  public String toString() {
+    return "Paquete [id=" + id + ", codigo=" + codigo + ", peso=" + peso + ", contieneAlimentos=" + contieneAlimentos
+        + ", nivelUrgencia=" + nivelUrgencia + "]";
   }
 
 }
