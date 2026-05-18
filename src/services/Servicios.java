@@ -3,6 +3,7 @@ package TPE_PROG_3_2026.src.services;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.SortedMap;
 import java.util.TreeMap;
 
 import TPE_PROG_3_2026.src.model.Camion;
@@ -99,15 +100,29 @@ public class Servicios {
 
   /*
    * Expresar la complejidad temporal del servicio 3.
+   * O(log n + k)
+   * n -> cantidad de niveles de urgencia en el TreeMap
+   * k -> cantidad de paquetes retornados
    */
-  // public List<Paquete> servicio3(int urgenciaMinima, int urgenciaMaxima) {
-  // }
+  public List<Paquete> servicio3(int urgenciaMinima, int urgenciaMaxima) {
+    List<Paquete> resultado = new ArrayList<>();
 
-  public void imprimirCamiones() {
-    System.out.println(camiones);
+    SortedMap<Integer, List<Paquete>> rango = paquetesPorUrgencia.subMap(urgenciaMinima, true, urgenciaMaxima, true);
+
+    rango.forEach((key, value) -> {
+      resultado.addAll(value);
+    });
+
+    return resultado;
   }
 
-  public void imprimirPaquetes() {
-    System.out.println(paquetes);
+  // getters para probar carga de datos
+  public List<Camion> getCamiones() {
+    return camiones;
   }
+
+  public List<Paquete> getPaquetes() {
+    return paquetes;
+  }
+
 }
