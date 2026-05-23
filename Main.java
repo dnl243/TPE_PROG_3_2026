@@ -76,5 +76,13 @@ public class Main {
     for (Paquete p : rangoUrgencia) {
       System.out.println(p);
     }
+
+    System.out.println("\nPaquetes con urgencia entre 51 y 100:");
+
+    List<Paquete> rangoUrgencia2 = servicios.servicio3(51, 100);
+
+    for (Paquete p : rangoUrgencia2) {
+      System.out.println(p);
+    }
   }
 }

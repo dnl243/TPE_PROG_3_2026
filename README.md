@@ -18,7 +18,7 @@ Estas estructuras almacenan todos los objetos cargados desde los archivos `.csv`
 #### Complejidad del constructor
 
 ```text
-O(m + n log n)
+O(m + n)
 ```
 
 Donde:
@@ -26,7 +26,7 @@ Donde:
 - `m` representa la cantidad de camiones.
 - `n` representa la cantidad de paquetes.
 
-La complejidad está dominada por la construcción del `TreeMap` utilizado en el servicio 3.
+La carga de estructuras auxiliares se realiza mediante recorridos lineales sobre la colección de paquetes.
 
 ---
 
@@ -98,36 +98,33 @@ Dados dos valores enteros que representan un nivel de urgencia mínimo y máximo
 ### Estructura utilizada
 
 ```java
-TreeMap<Integer, List<Paquete>> paquetesPorUrgencia
+List<List<Paquete>> paquetesPorUrgencia
 ```
 
-- La clave representa el nivel de urgencia.
-- El valor representa la lista de paquetes asociados a esa urgencia.
+Cada índice representa un nivel de urgencia y almacena la lista de paquetes correspondientes.
 
 ### Justificación
 
-Se eligió `TreeMap` porque mantiene las claves ordenadas automáticamente, permitiendo utilizar:
+Debido a que los niveles de urgencia pertenecen a un dominio pequeño y acotado (0 - 100), se decidió utilizar acceso indexado mediante listas
 
-```java
-subMap(urgenciaMinima, true, urgenciaMaxima, true)
-```
+Esto permite:
 
-para acceder únicamente a las urgencias comprendidas dentro del rango solicitado.
+- acceso directo por urgencia en tiempo constante,
+- evitar búsquedas logarítmicas,
+- y simplificar la implementación del servicio.
 
-Esto evita recorrer todos los paquetes del sistema en cada consulta.
+Además, el costo de memoria adicional es mínimo, ya que únicamente se almacenan 101 listas.
 
 ### Complejidad
 
 ```text
-O(log n + k)
+O(r + k)
 ```
 
 Donde:
 
-- `n` representa la cantidad de niveles de urgencia almacenados en el `TreeMap`.
+- `r` representa la cantidad de niveles de urgencia recorridos.
 - `k` representa la cantidad de paquetes retornados.
-
-El término `log n` corresponde a la búsqueda del rango dentro del árbol balanceado, mientras que `k` corresponde a la construcción de la lista resultado.
 
 ---
 
@@ -138,6 +135,7 @@ En esta primera parte del trabajo se priorizó:
 - eficiencia de búsqueda,
 - reducción de recorridos innecesarios,
 - reutilización de estructuras auxiliares,
-- y optimización del tiempo de respuesta de los servicios.
+- optimización del tiempo de respuesta de los servicios,
+- y simplicidad estructural.
 
 Por este motivo, gran parte del procesamiento se realiza durante la carga inicial de datos, permitiendo luego resolver las consultas de manera eficiente.
