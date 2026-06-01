@@ -3,11 +3,11 @@ package TPE_PROG_3_2026.src.model;
 public class Paquete {
   private int id;
   private String codigo;
-  private double peso;
+  private int peso;
   private boolean contieneAlimentos;
   private int nivelUrgencia;
 
-  public Paquete(int id, String codigo, double peso, boolean contieneAlimentos, int nivelUrgencia) {
+  public Paquete(int id, String codigo, int peso, boolean contieneAlimentos, int nivelUrgencia) {
     this.id = id;
     this.codigo = codigo;
     this.peso = peso;
@@ -23,7 +23,7 @@ public class Paquete {
     return codigo;
   }
 
-  public double getPeso() {
+  public int getPeso() {
     return peso;
   }
 

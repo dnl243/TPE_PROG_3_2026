@@ -26,7 +26,7 @@ public class CSVReader {
         int id = Integer.parseInt(datos[0]);
         String patente = datos[1];
         boolean refrigerado = datos[2].equals("1");
-        double capacidad = Double.parseDouble(datos[3]);
+        int capacidad = Integer.parseInt(datos[3]);
 
         Camion camion = new Camion(id, patente, refrigerado, capacidad);
 
@@ -54,7 +54,7 @@ public class CSVReader {
 
         int id = Integer.parseInt(datos[0]);
         String codigo = datos[1];
-        double peso = Double.parseDouble(datos[2]);
+        int peso = Integer.parseInt(datos[2]);
         boolean contieneAlimentos = datos[3].equals("1");
         int nivelUrgencia = Integer.parseInt(datos[4]);
 
