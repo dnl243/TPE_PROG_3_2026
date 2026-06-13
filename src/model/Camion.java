@@ -66,18 +66,24 @@ public class Camion {
         .append(isRefrigerado() ? "Refrigerado" : "No refrigerado")
         .append("\n");
 
+    sb.append("Capacidad maxima: ")
+        .append(capacidadMaxima)
+        .append(" kg\n");
+
     sb.append("Capacidad restante: ")
         .append(capacidadDisponible)
         .append(" kg\n");
 
-    sb.append("Paquetes:\n");
+    if (!paquetes.isEmpty()) {
+      sb.append("Paquetes:\n");
 
-    for (Paquete p : paquetes.values()) {
-      sb.append("  - ")
-          .append(p.getId())
-          .append(" ")
-          .append(p.isContieneAlimentos() ? "Contiene alimentos" : "No contiene alimentos")
-          .append("\n");
+      for (Paquete p : paquetes.values()) {
+        sb.append("  - ")
+            .append(p.getId())
+            .append(" ")
+            .append(p.isContieneAlimentos() ? "Contiene alimentos" : "No contiene alimentos")
+            .append("\n");
+      }
     }
 
     return sb.toString();

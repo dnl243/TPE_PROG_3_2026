@@ -37,8 +37,22 @@ public class Paquete {
 
   @Override
   public String toString() {
-    return "Paquete [id=" + id + ", codigo=" + codigo + ", peso=" + peso + ", contieneAlimentos=" + contieneAlimentos
-        + ", nivelUrgencia=" + nivelUrgencia + "]";
+    StringBuilder sb = new StringBuilder();
+
+    sb.append("Paquete ")
+        .append("[id=")
+        .append(id)
+        .append(", codigo=")
+        .append(codigo)
+        .append(", peso=")
+        .append(peso)
+        .append(", contieneAlimentos=")
+        .append(contieneAlimentos)
+        .append(", nivelUrgencia=")
+        .append(nivelUrgencia)
+        .append("]");
+
+    return sb.toString();
   }
 
 }

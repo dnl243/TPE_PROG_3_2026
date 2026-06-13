@@ -13,13 +13,13 @@ public class Backtracking {
   private int menorPesoNoAsignado;
   private List<Camion> mejorAsignacion;
   private int estadosGenerados;
-
+  
   public Backtracking(List<Camion> camiones, List<Paquete> paquetes) {
-    paquetes.sort((a, b) -> b.getPeso() - a.getPeso());
     this.paquetes = paquetes;
     this.camiones = camiones;
     this.menorPesoNoAsignado = obtenerPesoTotalPaquetes();
     this.mejorAsignacion = new ArrayList<>();
+    this.estadosGenerados = 0;
   }
 
   public Solucion asignarPaquetes() {
@@ -31,6 +31,21 @@ public class Backtracking {
     return solucion;
   }
 
+  /*
+   * Estrategia backtracking:
+   * Se utiliza Backtracking para explorar todas las posibles asignaciones
+   * de paquetes a camiones buscando la optimización del resultado.
+   * Para cada paquete se intenta asignarlo a cada
+   * camión válido según las restricciones de capacidad y refrigeración, y
+   * luego se retrocede para probar otras alternativas.
+   *
+   * Se mantiene la mejor solución encontrada hasta el momento, buscando
+   * minimizar el peso total de paquetes no asignados. Como poda, si se
+   * encuentra una solución donde todos los paquetes fueron asignados,
+   * se finaliza la búsqueda ya que no existe una solución mejor posible.
+   */
+
+  // Complejidad O(n^m) n -> cant paquetes, m -> cant camiones
   private void backtracking(int indice, int pesoNoAsignado) {
     estadosGenerados++;
 

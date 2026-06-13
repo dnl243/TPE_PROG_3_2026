@@ -2,6 +2,7 @@ package TPE_PROG_3_2026;
 
 import TPE_PROG_3_2026.src.tests.TestBacktracking;
 import TPE_PROG_3_2026.src.tests.TestCargaDatos;
+import TPE_PROG_3_2026.src.tests.TestGreedy;
 import TPE_PROG_3_2026.src.tests.TestServicio1;
 import TPE_PROG_3_2026.src.tests.TestServicio2;
 import TPE_PROG_3_2026.src.tests.TestServicio3;
@@ -18,5 +19,6 @@ public class Main {
     TestServicio2.ejecutar(pathCamiones, pathPaquetes);
     TestServicio3.ejecutar(pathCamiones, pathPaquetes);
     TestBacktracking.ejecutar(pathCamiones, pathPaquetes);
+    TestGreedy.ejecutar(pathCamiones, pathPaquetes);
   }
 }

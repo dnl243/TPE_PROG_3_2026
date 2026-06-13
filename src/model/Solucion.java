@@ -5,12 +5,12 @@ import java.util.List;
 public class Solucion {
   private List<Camion> camiones;
   private int pesoNoAsignado;
-  private int estadosGenerados;
+  private int cantidadEvaluaciones;
 
-  public Solucion(List<Camion> camiones, int estadosGenerados, int pesoNoAsignado) {
+  public Solucion(List<Camion> camiones, int cantidadEvaluaciones, int pesoNoAsignado) {
     this.camiones = camiones;
     this.pesoNoAsignado = pesoNoAsignado;
-    this.estadosGenerados = estadosGenerados;
+    this.cantidadEvaluaciones = cantidadEvaluaciones;
   }
 
   @Override
@@ -27,8 +27,8 @@ public class Solucion {
         .append(pesoNoAsignado)
         .append(" kg\n");
 
-    sb.append("Estados generados: ")
-        .append(estadosGenerados)
+    sb.append("Cantidad de evaluaciones: ")
+        .append(cantidadEvaluaciones)
         .append("\n");
 
     return sb.toString();

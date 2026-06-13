@@ -78,7 +78,7 @@ public class Servicios {
 
   /*
    * Expresar la complejidad temporal del servicio 1.
-   * O(1)
+   * O(1) -> complejidad promedio de busqueda en un Hashmap
    */
   public Paquete servicio1(String codigoPaquete) {
     return paquetesPorCodigo.get(codigoPaquete);
@@ -86,7 +86,7 @@ public class Servicios {
 
   /*
    * Expresar la complejidad temporal del servicio 2.
-   * O(1)
+   * O(1) -> devolucion de lista completa
    */
   public List<Paquete> servicio2(boolean contieneAlimentos) {
     if (contieneAlimentos) {

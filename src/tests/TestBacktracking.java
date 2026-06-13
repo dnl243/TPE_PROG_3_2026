@@ -12,9 +12,7 @@ public class TestBacktracking {
 
     System.out.println("\n===== BACKTRACKING =====");
 
-    Backtracking bt = new Backtracking(
-        servicios.getCamiones(),
-        servicios.getPaquetes());
+    Backtracking bt = new Backtracking(servicios.getCamiones(), servicios.getPaquetes());
 
     Solucion solucion = bt.asignarPaquetes();
 
