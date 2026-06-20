@@ -12,9 +12,12 @@ public class TestServicio1 {
     System.out.println("\n===== SERVICIO 1 =====");
 
     Paquete p1 = servicios.servicio1("P003");
-    Paquete p2 = servicios.servicio1("P005");
-
+    System.out.println("\nCodigo de paquete: P003");
     System.out.println(p1);
+    
+    Paquete p2 = servicios.servicio1("P005");
+    System.out.println("\nCodigo de paquete: P005");
     System.out.println(p2);
+
   }
 }

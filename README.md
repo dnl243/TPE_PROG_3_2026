@@ -139,3 +139,173 @@ En esta primera parte del trabajo se priorizó:
 - y simplicidad estructural.
 
 Por este motivo, gran parte del procesamiento se realiza durante la carga inicial de datos, permitiendo luego resolver las consultas de manera eficiente.
+
+
+---
+
+# Segunda Parte - Asignación de paquetes a camiones
+
+## Objetivo
+
+La segunda parte del trabajo consiste en implementar algoritmos capaces de asignar paquetes a una flota de camiones respetando las restricciones de capacidad y características de cada vehículo.
+
+El objetivo principal es encontrar una distribución válida de paquetes intentando maximizar la utilización de la flota y minimizar la cantidad de paquetes que quedan sin asignar.
+
+Para resolver este problema se implementan dos estrategias diferentes:
+
+* Algoritmo Greedy.
+* Algoritmo Backtracking.
+
+---
+
+# Modelo del problema
+
+Se cuenta con:
+
+* Una lista de camiones disponibles.
+* Una lista de paquetes que deben ser transportados.
+
+Cada paquete posee información como:
+
+* peso,
+* nivel de urgencia,
+* tipo de contenido (contiene alimentos o no),
+* código identificador.
+
+Cada camión posee:
+
+* capacidad máxima de carga,
+* capacidad restante,
+* restricciones según su tipo.
+
+Un paquete únicamente puede asignarse a un camión si cumple con las condiciones necesarias.
+
+---
+
+# Algoritmo Greedy
+
+## Descripción
+
+El algoritmo Greedy construye una solución de manera incremental tomando decisiones locales en cada paso.
+
+Para cada paquete se recorren los camiones disponibles y se selecciona el primero que pueda transportarlo respetando las restricciones correspondientes.
+
+La estrategia elegida prioriza asignar cada paquete intentando aprovechar la capacidad disponible de los camiones actuales.
+
+---
+
+## Estrategia utilizada
+
+Para cada paquete:
+
+1. Se analiza la lista de camiones.
+2. Se descartan aquellos que no tengan capacidad suficiente y que no sean compatibles con el paquete.
+3. Se asigna el paquete al primer camión válido encontrado.
+
+---
+
+## Justificación
+
+Se eligió esta estrategia porque permite obtener una solución rápidamente sin explorar todas las combinaciones posibles.
+
+Aunque no garantiza encontrar la solución óptima, reduce significativamente el tiempo de ejecución para grandes cantidades de paquetes.
+
+---
+
+## Complejidad
+
+Sea:
+
+* `n` cantidad de paquetes.
+* `m` cantidad de camiones.
+
+Se ordena la lista de paquetes:
+
+```text
+O(n log n)
+```
+
+Y para cada paquete se recorren todos los camiones:
+
+```text
+O(n * m)
+```
+
+Entonces:
+
+```text
+O(n log n + n * m)
+```
+
+---
+
+# Algoritmo Backtracking
+
+## Descripción
+
+El algoritmo Backtracking busca encontrar una solución mediante exploración exhaustiva del espacio de posibilidades.
+
+A diferencia del enfoque Greedy, no toma decisiones definitivas inmediatamente, sino que prueba distintas asignaciones y retrocede cuando una rama no puede producir una mejor solución.
+
+---
+
+## Estrategia utilizada
+
+Para cada paquete:
+
+1. Se intenta asignarlo en cada camión posible.
+2. Se genera un nuevo estado de búsqueda.
+3. Se continúa recursivamente con el siguiente paquete.
+4. Si la asignación actual no mejora la solución encontrada, se deshace la elección y se prueba otra alternativa.
+
+La solución almacenada mantiene:
+
+* paquetes asignados,
+* peso total sin asignar,
+* cantidad de estados generados.
+
+---
+
+## Poda y optimización
+
+Para reducir la cantidad de estados explorados se aplican podas sobre ramas que no pueden mejorar la solución actual.
+
+De esta forma se evita continuar explorando configuraciones que ya son peores que la mejor solución encontrada.
+
+---
+
+## Complejidad
+
+El espacio de soluciones crece según las combinaciones posibles entre paquetes y camiones.
+
+En el peor caso:
+
+```text
+O(m^n)
+```
+
+Donde:
+
+* `m` representa la cantidad de camiones.
+* `n` representa la cantidad de paquetes.
+
+Debido a su naturaleza exponencial, se utiliza principalmente para encontrar soluciones óptimas en instancias pequeñas o medianas.
+
+---
+
+# Comparación entre estrategias
+
+| Algoritmo    | Ventaja                             | Desventaja                 | Complejidad        |
+| ------------ | ----------------------------------- | -------------------------- | ------------------ |
+| Greedy       | Rápido y simple de implementar      | No asegura solución óptima | O(n log n + n * m) |
+| Backtracking | Encuentra la mejor solución posible | Alto costo computacional   | O(m^n)             |
+
+---
+
+# Consideraciones finales
+
+En la segunda parte se priorizó el análisis de algoritmos de resolución de problemas combinatorios.
+
+El enfoque Greedy permite obtener soluciones eficientes en poco tiempo, mientras que Backtracking permite explorar alternativas y obtener mejores resultados mediante búsqueda exhaustiva.
+
+## La combinación de ambas estrategias permite comparar el costo computacional frente a la calidad de las soluciones obtenidas.
